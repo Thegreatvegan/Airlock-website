@@ -179,14 +179,14 @@ footer small { font-size: 12px; color: #ccc; }
 
 <nav>
   <a href="#" class="logo">Airlock</a>
-  <a href="#demo" class="nav-btn">Book a demo</a>
+  <a href="https://forms.gle/FdmwbAuQygydPA9w5" target="_blank" rel="noopener" class="nav-btn">Book a demo</a>
 </nav>
 
 <section class="hero">
   <div>
     <h1>AI on your databases. Nothing leaves your network.</h1>
     <p class="sub">Ask questions in plain English across all your databases. The AI runs on your servers — no cloud, no data leaving, no exceptions.</p>
-    <a href="#demo" class="hero-cta">Book a demo →</a>
+    <a href="https://forms.gle/FdmwbAuQygydPA9w5" target="_blank" rel="noopener" class="hero-cta">Book a demo →</a>
   </div>
   <div class="terminal">
     <div class="t-bar">
@@ -244,28 +244,8 @@ footer small { font-size: 12px; color: #ccc; }
       <li>Reply within one business day</li>
     </ul>
   </div>
-  <div class="reveal">
-    <form id="df">
-      <div class="f-row">
-        <div class="f"><label>Name</label><input type="text" name="name" placeholder="Alex Chen" required></div>
-        <div class="f"><label>Company</label><input type="text" name="company" placeholder="Acme Corp" required></div>
-      </div>
-      <div class="f"><label>Work email</label><input type="email" name="email" placeholder="alex@acmecorp.com" required></div>
-      <div class="f">
-        <label>Primary database</label>
-        <select name="database" required>
-          <option value="" disabled selected>Select one…</option>
-          <option>PostgreSQL</option><option>MySQL / MariaDB</option>
-          <option>SQL Server</option><option>Multiple</option><option>Other</option>
-        </select>
-      </div>
-      <div class="f"><label>Anything specific?</label><textarea name="message" placeholder="e.g. three databases, finance + HR, row-level masking on salary…"></textarea></div>
-      <button type="submit" class="submit">Book a demo →</button>
-    </form>
-    <div class="thanks" id="ty">
-      <h3>We'll be in touch.</h3>
-      <p>Expect a reply within one business day.</p>
-    </div>
+  <div class="reveal" style="display:flex;align-items:center;">
+    <a href="https://forms.gle/FdmwbAuQygydPA9w5" target="_blank" rel="noopener" class="submit" style="display:inline-block;text-decoration:none;font-size:15px;padding:14px 28px;border-radius:7px;">Book a demo →</a>
   </div>
 </section>
 
@@ -303,30 +283,7 @@ footer small { font-size: 12px; color: #ccc; }
 new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');}}),{threshold:.12}).observe(document.querySelector('.security'));
 document.querySelectorAll('.reveal').forEach(el=>new IntersectionObserver(e=>{if(e[0].isIntersecting){e[0].target.classList.add('in');}},{threshold:.12}).observe(el));
 
-// Form
-document.getElementById('df').addEventListener('submit', async function(e) {
-  e.preventDefault();
-  const btn = this.querySelector('.submit');
-  btn.textContent = 'Sending\u2026'; btn.disabled = true;
-  try {
-    const res = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        access_key: 'PASTE_YOUR_WEB3FORMS_KEY_HERE',
-        subject: 'Airlock demo request',
-        from_name: 'Airlock website',
-        name: this.name.value,
-        company: this.company.value,
-        email: this.email.value,
-        database: this.database.value,
-        message: this.message.value,
-      }),
-    });
-    if (res.ok) { this.style.display = 'none'; document.getElementById('ty').classList.add('on'); }
-    else { btn.textContent = 'Try again'; btn.disabled = false; }
-  } catch { btn.textContent = 'Try again'; btn.disabled = false; }
-});
+
 </script>
 <script type="module">
 const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

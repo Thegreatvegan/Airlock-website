@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airlock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: #fff;
+  color: #111;
+  -webkit-font-smoothing: antialiased;
+}
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 56px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #f0f0f0;
+}
+.logo { font-size: 15px; font-weight: 600; color: #111; text-decoration: none; }
+.nav-btn {
+  font-size: 13px; font-weight: 500; color: #fff; background: #111;
+  padding: 8px 18px; text-decoration: none;
+  border-radius: 6px; transition: opacity .15s;
+}
+.nav-btn:hover { opacity: .75; }
+
+/* HERO */
+.hero {
+  padding: 140px 48px 80px;
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+h1 {
+  font-size: clamp(40px, 4.5vw, 64px);
+  font-weight: 600; line-height: 1.1; letter-spacing: -0.02em;
+  color: #111; margin-bottom: 20px;
+}
+.sub {
+  font-size: 17px; font-weight: 300; color: #666;
+  line-height: 1.6; margin-bottom: 32px; max-width: 400px;
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 14px; font-weight: 500; color: #fff; background: #c0392b;
+  padding: 12px 24px; border-radius: 7px; text-decoration: none;
+  transition: opacity .15s;
+}
+.hero-cta:hover { opacity: .85; }
+
+/* TERMINAL */
+.terminal { background: #111; border-radius: 10px; overflow: hidden; }
+.t-bar {
+  background: #1e1e1e; padding: 10px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.t-title { font-family: 'DM Mono', monospace; font-size: 10px; color: #555; letter-spacing: .08em; }
+.t-dbs { display: flex; gap: 10px; }
+.t-db { font-family: 'DM Mono', monospace; font-size: 9px; color: #444; display: flex; align-items: center; gap: 4px; }
+.t-dot { width: 5px; height: 5px; border-radius: 50%; background: #4ade80; }
+.t-body { padding: 18px 18px 14px; font-family: 'DM Mono', monospace; font-size: 12.5px; line-height: 1.6; min-height: 240px; }
+.t-prompt { color: #444; }
+.t-cmd { color: #eee; }
+.t-cursor { display: inline-block; width: 7px; height: 13px; background: #eee; vertical-align: middle; animation: blink 1s step-end infinite; }
+.t-out { margin-top: 10px; }
+.t-th { color: #555; }
+.t-sep { color: #222; }
+.t-g { color: #4ade80; } .t-y { color: #fbbf24; } .t-r { color: #f87171; } .t-b { color: #60a5fa; }
+.t-foot { border-top: 1px solid #1e1e1e; padding: 7px 18px; display: flex; justify-content: space-between; font-family: 'DM Mono', monospace; font-size: 9px; color: #444; }
+
+/* STATS */
+.stats {
+  border-top: 1px solid #f0f0f0;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+}
+.stat {
+  padding: 40px 48px; border-right: 1px solid #f0f0f0;
+}
+.stat:last-child { border-right: none; }
+.stat-n { font-size: 48px; font-weight: 600; letter-spacing: -0.02em; color: #111; line-height: 1; }
+.stat-l { font-size: 13px; font-weight: 400; color: #999; margin-top: 6px; }
+
+/* SECURITY */
+.security {
+  border-top: 1px solid #f0f0f0;
+  padding: 100px 48px;
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+}
+.sec-left h2 { font-size: 36px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 16px; }
+.sec-left p { font-size: 15px; color: #666; line-height: 1.65; }
+
+.policy {
+  border: 1px solid #eee; border-radius: 10px; overflow: hidden;
+}
+.policy-head {
+  background: #fafafa; border-bottom: 1px solid #eee;
+  padding: 10px 16px; display: flex; justify-content: space-between; align-items: center;
+  font-family: 'DM Mono', monospace; font-size: 10px; color: #aaa;
+}
+.p-live { display: flex; align-items: center; gap: 5px; color: #4a9960; }
+.p-dot { width: 5px; height: 5px; border-radius: 50%; background: #4a9960; animation: blink 2s ease infinite; }
+.p-row { display: flex; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid #f5f5f5; font-family: 'DM Mono', monospace; font-size: 11px; }
+.p-row:last-child { border-bottom: none; }
+.p-key { color: #888; }
+.ok { color: #4a9960; } .warn { color: #c07000; } .deny { color: #c0392b; } .info { color: #aaa; }
+
+/* FORM */
+.form-section {
+  border-top: 1px solid #f0f0f0;
+  padding: 100px 48px;
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+}
+.form-left h2 { font-size: 36px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 12px; }
+.form-left p { font-size: 15px; color: #666; line-height: 1.65; }
+.form-left ul { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+.form-left li { font-size: 14px; color: #888; list-style: none; padding-left: 16px; position: relative; }
+.form-left li::before { content: '—'; position: absolute; left: 0; color: #ccc; }
+
+form { display: flex; flex-direction: column; gap: 12px; }
+.f { display: flex; flex-direction: column; gap: 4px; }
+.f label { font-size: 11px; font-weight: 500; color: #aaa; letter-spacing: .05em; text-transform: uppercase; }
+.f input, .f select, .f textarea {
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; color: #111;
+  background: #fafafa; border: 1px solid #eee; border-radius: 6px;
+  padding: 10px 12px; outline: none; transition: border-color .15s, background .15s;
+  appearance: none;
+}
+.f input:focus, .f select:focus, .f textarea:focus { background: #fff; border-color: #111; }
+.f textarea { resize: vertical; min-height: 80px; }
+.f select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='%23aaa' d='M5 6L0 0h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; cursor: pointer;
+}
+.f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.submit {
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 500;
+  color: #fff; background: #111; border: none; border-radius: 6px;
+  padding: 12px; cursor: pointer; transition: opacity .15s; margin-top: 4px;
+}
+.submit:hover { opacity: .75; }
+.thanks { display: none; padding: 40px 0; }
+.thanks.on { display: block; }
+.thanks h3 { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+.thanks p { font-size: 14px; color: #888; }
+
+footer {
+  border-top: 1px solid #f0f0f0; padding: 24px 48px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+footer span { font-size: 13px; font-weight: 500; color: #111; }
+footer small { font-size: 12px; color: #ccc; }
+
+@keyframes blink { 50% { opacity: 0; } }
+
+.reveal { opacity: 0; transform: translateY(12px); transition: opacity .6s, transform .6s; }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+  .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 40px; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat { border-bottom: 1px solid #f0f0f0; }
+  .security, .form-section { grid-template-columns: 1fr; padding: 72px 24px; gap: 48px; }
+  footer { padding: 24px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Airlock</a>
+  <a href="#demo" class="nav-btn">Book a demo</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <h1>AI on your databases. Nothing leaves your network.</h1>
+    <p class="sub">Ask questions in plain English across all your databases. The AI runs on your servers — no cloud, no data leaving, no exceptions.</p>
+    <a href="#demo" class="hero-cta">Book a demo →</a>
+  </div>
+  <div class="terminal">
+    <div class="t-bar">
+      <span class="t-title">AIRLOCK</span>
+      <div class="t-dbs">
+        <span class="t-db"><span class="t-dot"></span>finance</span>
+        <span class="t-db"><span class="t-dot"></span>crm</span>
+        <span class="t-db"><span class="t-dot"></span>ops</span>
+      </div>
+    </div>
+    <div class="t-body">
+      <div><span class="t-prompt">$ </span><span class="t-cmd" id="tc"></span><span class="t-cursor" id="cur"></span></div>
+      <div class="t-out" id="to"></div>
+    </div>
+    <div class="t-foot">
+      <span id="tm" style="color:#4ade80;"></span>
+      <span>local · no egress</span>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><div class="stat-n" id="s1">0</div><div class="stat-l">tests passing</div></div>
+  <div class="stat"><div class="stat-n" id="s2">0</div><div class="stat-l">critical CVEs</div></div>
+  <div class="stat"><div class="stat-n" id="s3">0</div><div class="stat-l">databases supported</div></div>
+  <div class="stat"><div class="stat-n" id="s4">&lt;10</div><div class="stat-l">minutes to install</div></div>
+</div>
+
+<section class="security">
+  <div class="sec-left reveal">
+    <h2>The AI never decides who can see what.</h2>
+    <p>Permissions sit upstream of the model — row-level, column-level, table-level. Generated SQL goes through the same policy engine as hand-written SQL. The model cannot bypass it.</p>
+  </div>
+  <div class="policy reveal">
+    <div class="policy-head">
+      Policy engine
+      <span class="p-live"><span class="p-dot"></span>Live</span>
+    </div>
+    <div class="p-row"><span class="p-key">outbound_egress</span><span class="ok">Blocked</span></div>
+    <div class="p-row"><span class="p-key">ai_inference</span><span class="info">Local (Ollama)</span></div>
+    <div class="p-row"><span class="p-key">fin.acct_balance</span><span class="warn">Masked</span></div>
+    <div class="p-row"><span class="p-key">hr.salary</span><span class="deny">Denied</span></div>
+    <div class="p-row"><span class="p-key">write_ops</span><span class="warn">Approval required</span></div>
+    <div class="p-row"><span class="p-key">audit_chain</span><span class="ok">Valid · 1,284 entries</span></div>
+  </div>
+</section>
+
+<section class="form-section" id="demo">
+  <div class="form-left reveal">
+    <h2>See it on your data.</h2>
+    <p>20 minutes, your database setup, a real question answered live.</p>
+    <ul>
+      <li>AI runs on your hardware during the demo</li>
+      <li>Your schema or ours</li>
+      <li>Reply within one business day</li>
+    </ul>
+  </div>
+  <div class="reveal">
+    <form id="df">
+      <div class="f-row">
+        <div class="f"><label>Name</label><input type="text" name="name" placeholder="Alex Chen" required></div>
+        <div class="f"><label>Company</label><input type="text" name="company" placeholder="Acme Corp" required></div>
+      </div>
+      <div class="f"><label>Work email</label><input type="email" name="email" placeholder="alex@acmecorp.com" required></div>
+      <div class="f">
+        <label>Primary database</label>
+        <select name="database" required>
+          <option value="" disabled selected>Select one…</option>
+          <option>PostgreSQL</option><option>MySQL / MariaDB</option>
+          <option>SQL Server</option><option>Multiple</option><option>Other</option>
+        </select>
+      </div>
+      <div class="f"><label>Anything specific?</label><textarea name="message" placeholder="e.g. three databases, finance + HR, row-level masking on salary…"></textarea></div>
+      <button type="submit" class="submit">Book a demo →</button>
+    </form>
+    <div class="thanks" id="ty">
+      <h3>We'll be in touch.</h3>
+      <p>Expect a reply within one business day.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Airlock</span>
+  <small>On-premise AI · Air-gapped · Local inference</small>
+</footer>
+
+<script>
+// Terminal demo
+(function(){
+  const Q = [
+    { cmd: 'ask "top customers by revenue this quarter"', meta: '4 rows · 0.6s',
+      out: `<div class="t-th">  Customer               Revenue     Status</div><div class="t-sep">  ─────────────────────  ──────────  ──────</div><div>  Meridian Corp          <span class="t-g">$482,100</span>    <span class="t-g">Active</span></div><div>  Halcyon Ltd            <span class="t-g">$391,500</span>    <span class="t-g">Active</span></div><div>  Vortex Partners        <span class="t-g">$287,200</span>    <span class="t-y">Review</span></div><div>  Strata Holdings        <span class="t-g">$204,800</span>    <span class="t-r">Churned</span></div><div style="margin-top:8px"><span class="t-th">  </span><span class="t-b">finance (pg)</span><span class="t-th"> · </span><span class="t-b">crm (mssql)</span></div>` },
+    { cmd: 'ask "show me hr.salary"', meta: 'denied · 0.1s',
+      out: `<div style="margin-top:4px"><span class="t-r">✗ Denied</span><span class="t-th"> — hr.salary restricted for role: analyst</span></div><div class="t-th">  Logged: audit entry #1285</div>` },
+    { cmd: 'ask "inventory below reorder threshold"', meta: '3 rows · 0.4s',
+      out: `<div class="t-th">  Item         Qty   Reorder  Status</div><div class="t-sep">  ───────────  ────  ───────  ──────</div><div>  Bearing 7B   <span class="t-r">12</span>    50       <span class="t-r">Critical</span></div><div>  Filter A4    <span class="t-y">34</span>    100      <span class="t-y">Low</span></div><div>  Gasket 3X    <span class="t-y">18</span>    60       <span class="t-y">Low</span></div>` },
+  ];
+  let qi=0;
+  const tc=document.getElementById('tc'), cur=document.getElementById('cur'), to=document.getElementById('to'), tm=document.getElementById('tm');
+  function type(q,cb){let i=0;cur.style.display='inline-block';(function t(){tc.textContent=q.slice(0,i++);i<=q.length?setTimeout(t,38):cb()})();}
+  function run(){const q=Q[qi];tc.textContent='';to.innerHTML='';tm.textContent='';type(q.cmd,()=>{cur.style.display='none';setTimeout(()=>{to.innerHTML=q.out;tm.textContent=q.meta;setTimeout(()=>{qi=(qi+1)%Q.length;setTimeout(run,500);},3000);},400);});}
+  setTimeout(run,800);
+})();
+
+// Count-up
+(function(){
+  const T=[{id:'s1',v:215},{id:'s2',v:0},{id:'s3',v:4}];
+  let done=false;
+  new IntersectionObserver(e=>{if(e[0].isIntersecting&&!done){done=true;T.forEach(t=>{if(!t.v){document.getElementById(t.id).textContent=0;return;}let c=0;const s=Math.max(1,Math.floor(t.v/40)),tm=setInterval(()=>{c=Math.min(c+s,t.v);document.getElementById(t.id).textContent=c;if(c>=t.v)clearInterval(tm);},24);});}},{threshold:.5}).observe(document.querySelector('.stats'));
+})();
+
+// Reveal
+new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');}}),{threshold:.12}).observe(document.querySelector('.security'));
+document.querySelectorAll('.reveal').forEach(el=>new IntersectionObserver(e=>{if(e[0].isIntersecting){e[0].target.classList.add('in');}},{threshold:.12}).observe(el));
+
+// Form
+document.getElementById('df').addEventListener('submit',function(e){e.preventDefault();this.style.display='none';document.getElementById('ty').classList.add('on');});
+</script>
+<script type="module">
+const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
